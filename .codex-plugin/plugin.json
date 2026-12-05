@@ -12,7 +12,7 @@
   "repository": "https://github.com/Implexa-Inc/implexa-codex-plugin",
   "license": "MIT",
   "interface": {
-    "displayName": "Implexa",
+    "displayName": "Tukido",
     "shortDescription": "the skill graph for AI work",
     "brandColor": "#FF6B35"
   }
