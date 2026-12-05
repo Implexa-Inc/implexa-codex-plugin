@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.29.3
+
+- Show Tukido as the Codex plugin display name.
+
 All notable changes to the Implexa Codex plugin.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
