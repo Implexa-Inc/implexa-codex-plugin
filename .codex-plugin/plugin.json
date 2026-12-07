@@ -1,7 +1,7 @@
 {
   "name": "implexa",
   "version": "0.29.3",
-  "description": "the skill graph for AI work — record any workflow once via demonstration, get a portable agentskills.io-compliant SKILL.md that runs in Codex, Claude Code, Cursor, Gemini CLI, Hermes, and 30+ more agents. Share with your team (private, org, or public scopes), fork from a public library, and track outcome attribution to see which skills actually moved deals/hires/saves.",
+  "description": "Connect Codex to Tukido so you can run your agents with Codex and manage their work in the Tukido app.",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "author": {
@@ -13,7 +13,7 @@
   "license": "MIT",
   "interface": {
     "displayName": "Tukido",
-    "shortDescription": "the skill graph for AI work",
+    "shortDescription": "Run Tukido agents with Codex",
     "brandColor": "#FF6B35"
   }
 }
