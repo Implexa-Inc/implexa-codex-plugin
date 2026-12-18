@@ -1,0 +1,10 @@
+{
+  "name": "implexa",
+  "interface": { "displayName": "Tukido" },
+  "plugins": [
+    {
+      "name": "implexa",
+      "source": { "source": "local", "path": "./" }
+    }
+  ]
+}
