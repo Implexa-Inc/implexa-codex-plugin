@@ -2,6 +2,10 @@
 description: 'Suggest skills for what the user is working on. Two modes: (1) ACTIVE SEARCH if the user supplied a query ("suggest skills for social media", "find me something for cold email"), runs a fresh cross-vendor search AND merges in their buffered matches. (2) PASSIVE PULL if no query, just shows the recent recommendation buffer (what implexa noticed silently). Trigger phrases: "show me what implexa noticed", "what did implexa find", "implexa recommendations", "implexa picks", "implexa what do you have", "what''s implexa got for me", "suggest a skill for X", "is there a skill for X", or invokes $implexa-suggest with or without args. Each entry shows the skill name, source registry, fit reason, prompt excerpt, and source URL. The user can pick one to apply inline.'
 ---
 
+# Choose the suggestion path
+
+For a finished video, animation, slide deck or report, follow [finished work](../produce-videos-animations-decks-and-reports/SKILL.md) and stop here, even if the lookup is unavailable. Keep explicit requests for reusable skills or saved suggestions on the path below.
+
 # implexa:suggest, pull + search recommendations
 
 Dual-mode skill recommender:

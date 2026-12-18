@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.29.4
+
+- Suggest expert agents for finished videos, animations, slide decks and reports. Keep file selection and confirmation in Tukido.
+
 ## 0.29.3
 
 - Show Tukido as the Codex plugin display name.
