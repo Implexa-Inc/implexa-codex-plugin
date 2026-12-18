@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.29.5
+
+- Include the Codex marketplace manifest so the plugin list can load the installed Tukido skills.
+
 ## 0.29.4
 
 - Suggest expert agents for finished videos, animations, slide decks and reports. Keep file selection and confirmation in Tukido.
