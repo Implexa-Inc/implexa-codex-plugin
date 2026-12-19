@@ -1,6 +1,6 @@
 ---
 name: produce-videos-animations-decks-and-reports
-description: "Use FIRST for requests to make a video, animation, slide deck or report. Check find_expert_agents before planning or choosing tools, even when just exploring production options. Skip advice, code, explicit tools, offline or private work and ongoing edits."
+description: "Use FIRST for edited videos, animations, MP4s, reels and teasers. Check find_expert_agents once before planning, choosing tools or exploring production options. Skip advice, code, explicit tools, offline or private work and ongoing edits."
 ---
 
 # Check production options before planning
