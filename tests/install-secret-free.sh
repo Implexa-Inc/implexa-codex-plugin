@@ -56,6 +56,9 @@ OUTPUT="$TMP/output"
 HOME="$HOME_FIXTURE" IMPLEXA_API_KEY="$SECRET" IMPLEXA_PLUGIN_REPO_URL="$PLUGIN_REPO" \
   bash "$ROOT/install-for-codex.sh" >"$OUTPUT" 2>&1
 
+grep -q 'Tukido Codex plugin installer' "$OUTPUT"
+grep -q 'Manage on this Mac' "$OUTPUT"
+grep -q 'The Codex reminder is optional' "$OUTPUT"
 if grep -R -Fq "$SECRET" "$HOME_FIXTURE"; then
   echo 'legacy secret survived installation' >&2
   exit 1
@@ -181,7 +184,7 @@ if [ "$(uname -s)" = Darwin ] && [ -x /usr/bin/nc ]; then
     exit 1
   fi
   [ ! -s "$TMP/finder-missing-out" ]
-  grep -q 'Open Implexa' "$TMP/finder-missing-err"
+  grep -q 'Open Tukido Desktop' "$TMP/finder-missing-err"
   ! grep -Fq "$SECRET" "$TMP/finder-missing-err"
 fi
 

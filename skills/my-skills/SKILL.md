@@ -1,5 +1,5 @@
 ---
-description: 'Browse the Implexa library at any scope. Default is `personal` (skills YOU authored). Pass `team` or `org` for your team-wide library; `public` for base Playbooks + cross-org public skills; `workflows` for the WHOLE-JOB workflows YOU saved (captured + generated, including private), each with run + schedule status so you can re-run or put one on autopilot. Use when the user says "show my skills", "list my skills", "show our team''s skills", "what skills do we have", "browse Playbooks", "show my workflows", "what workflows do I have", "my saved workflows", "the workflow I saved", or invokes /implexa:my-skills with or without a scope. Absorbs the old /implexa:org-skills (now scope=team) and /implexa:playbooks (now scope=public). NOTE — if the user wants to RUN something (vs. just browse), /implexa:run fuzzy-matches and auto-applies; this is the BROWSING lens.'
+description: 'Browse the Tukido library at any scope. Default is `personal` (skills YOU authored). Pass `team` or `org` for your team-wide library; `public` for base Playbooks + cross-org public skills; `workflows` for the WHOLE-JOB workflows YOU saved (captured + generated, including private), each with run + schedule status so you can re-run or put one on autopilot. Use when the user says "show my skills", "list my skills", "show our team''s skills", "what skills do we have", "browse Playbooks", "show my workflows", "what workflows do I have", "my saved workflows", "the workflow I saved", or invokes /implexa:my-skills with or without a scope. Absorbs the old /implexa:org-skills (now scope=team) and /implexa:playbooks (now scope=public). NOTE — if the user wants to RUN something (vs. just browse), /implexa:run fuzzy-matches and auto-applies; this is the BROWSING lens.'
 ---
 
 # Browse the library at a chosen scope
@@ -94,7 +94,7 @@ Cap at top 25 (or 50 for public). If more, add `(N more — refine with a query)
 Empty-state messages:
 - **personal**: "You haven't authored any skills yet. The fastest way to capture one is `/implexa:record` before your next workflow, or right after."
 - **team**: "Your org hasn't captured anything yet. Run `/implexa:record` after your next workflow — it'll show up here for the team."
-- **public**: "Base Playbooks aren't loaded on this backend yet. Ask Implexa support to run the seed script, or build your own via `/implexa:record`."
+- **public**: "Base Playbooks aren't loaded on this backend yet. Ask Tukido support to run the seed script, or build your own via `/implexa:record`."
 
 ## Step 3 — Suggest the next move
 
@@ -123,7 +123,7 @@ For public scope, optionally offer the fork-first path: if the user wants to use
 ## Notes for the model
 
 - **The scope parameter is the new mental model.** Old users will type `/implexa:my-skills` expecting just their personal library — that's the default, behavior preserved. New surface is the `team` / `public` extensions.
-- **Forks count as authored from the first edit forward** under `personal` scope — Implexa stamps `created_by` to the forker on fork creation, so a fresh fork already qualifies.
+- **Forks count as authored from the first edit forward** under `personal` scope — Tukido stamps `created_by` to the forker on fork creation, so a fresh fork already qualifies.
 - **DO call this proactively** before complex multi-step work (typically with `scope=team` and a relevant query). Adds zero credit cost and may save the user from a 10-step orchestration they could have invoked in one call. Cap proactive calls at one per turn.
 - **Don't surface archived or draft skills** — `list_org_skills` only returns active. If the user can't find a skill they thought was saved, suggest they check the dashboard.
 - **Public scope = Playbooks + universal.** Both `scope: 'system'` (base Playbooks) and `scope: 'universal'` (cross-org public) come back when `includeUniversal: true`. Render them clearly distinguished so the user knows what's first-party vs. community-contributed.
@@ -135,5 +135,5 @@ For public scope, optionally offer the fork-first path: if the user wants to use
 | `Skill not found` | Bad slug after they picked one | Re-list with `list_org_skills`, then retry. |
 | empty response (personal) | They haven't authored anything yet | "You haven't authored any skills yet. Try `/implexa:record` before your next workflow." |
 | empty response (team) | Org hasn't captured anything | "Your org library is empty. Run `/implexa:record` next time you do a workflow worth saving." |
-| empty response (public) | Base Playbooks haven't been seeded | "Base Playbooks aren't loaded — ask Implexa support, or build your own via `/implexa:record`." |
+| empty response (public) | Base Playbooks haven't been seeded | "Base Playbooks aren't loaded — ask Tukido support, or build your own via `/implexa:record`." |
 | `Forbidden` on apply (Step 4) | Trying to apply a private skill they don't own | "That skill is private to its creator — only they can run it." |

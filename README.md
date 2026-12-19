@@ -2,33 +2,33 @@
 
 Build an agent from a playbook, find one trained by an expert, or start work with one of your own in the [Tukido app](https://app.implexa.ai). This integration connects Codex to Tukido so it can run your agents. Review results, answer questions, and manage schedules in Tukido.
 
+## Connect on Mac
+
+1. [Download Tukido Desktop](https://implexa.ai/install), open it and sign in.
+2. Connect Codex during setup. If you already use Tukido, open **Settings → Connections → AI engines** and choose **Manage on this Mac**.
+3. Check **Expert recommendations**. Keep Tukido Desktop open and start a new Codex session after connecting.
+
+### Optional Codex reminder
+
+The connected plugin can suggest an expert agent without a reminder. If Codex often misses a brief, choose **Enable reminder** under **Expert recommendations** during setup or in **Manage on this Mac**. Choose **Turn off reminder** there to stop the reminder and keep ordinary suggestions.
+
+The reminder gives Codex a fixed instruction at session start. The reminder itself reads no prompts or files and makes no network requests. Codex still decides when to check for a match.
+
 ## Ask for a finished file
 
-Try “Turn my walkthrough into a 40-second vertical house tour with captions. Show me my options first.” The plugin guides the assistant to check for a suitable expert before planning. The check sends a short description and format hints to Tukido. It requires no file, paid operation or new job. Ask for offline or direct work to skip the lookup.
+> Turn my walkthrough into a 40-second vertical house tour with captions. Show me my options first.
 
-On supported Macs, select **Review proposal** with the matching code in the Tukido menu bar. The code selects the original proposal, with no confirmation or payment implied. Choose the file and confirm in Desktop. Codes cover the latest 32 offers in the linked session. Review expires after 30 minutes. After a restart or account change, check Work for an existing job.
+For a new brief, Codex can send Tukido a short, non-identifying summary and known format hints to look for a match. The lookup sends no files and starts no work or spending. Ask Codex to work directly, privately or offline to skip it.
 
-### Optional discovery reminder for Codex CLI on Mac
+If Codex gives you a review code, click the Tukido icon in the Mac menu bar and choose **Review proposal** with that code. Review the inputs, permissions and costs before confirming a run. The latest 32 proposals are available for up to 30 minutes in the linked session. After a restart or account change, check Work for an existing run.
 
-When many skills are installed, Codex can shorten their descriptions. If Codex misses briefs, open `/hooks` in a new Codex CLI session. Review the Implexa `SessionStart` command. Enable it only if you want Codex to receive a fixed reminder to check production options at session start. Disable it from the same menu.
-
-The command only prints fixed text. It ignores standard input, reads no prompts or files and uses no network. The assistant still chooses whether to send a short, non-identifying description to the connected search tool. A lookup grants no permission to spend or run work. Without the reminder, the normal skills remain available.
-
-## Connect Codex on macOS
-
-Open Tukido Desktop and sign in. To connect a separate Codex installation directly, run:
-
-```bash
-curl -fsSL https://core.implexa.ai/install-for-codex.sh | bash
-```
-
-This installs the plugin and its local connection to Tukido Desktop. Keep Tukido Desktop running while Codex uses the connection. If you installed from Codex’s plugin marketplace, the script also sets up the local connection.
+## Manage your agents
 
 Start in [Your agents](https://app.implexa.ai/workflows?tab=manage) or the [Expert Agents Marketplace](https://app.implexa.ai/workflows?tab=rent). Check progress and review results in [Work](https://app.implexa.ai/work).
 
 ## Existing Codex workflows
 
-The [bundled commands](./skills/) support existing personal and team libraries, shared skill links, and schedules. The scheduled-run callback is invoked by existing schedules.
+The plugin retains its original ID `implexa@implexa`. The [bundled commands](./skills/) support existing personal and team libraries, shared skill links, and schedules. The scheduled-run callback is invoked by existing schedules.
 
 ## How the connection works
 

@@ -41,7 +41,17 @@ Use this template, substituting the balance values from Step 1:
 If `low_balance: true`, append: `⚠️ Running low — top up at <billing_url>.`
 If `is_admin_bridge: true` OR `is_enterprise: true`, replace the credits line with: `**Enterprise account** — org-level usage at https://admin.implexa.ai/analytics/usage-tool.`
 
-Below the balance, show:
+Below the balance, show the following guidance and links.
+
+### Expert recommendations
+
+Connect Codex in Tukido Desktop during setup. To check the connection later, open **Settings → Connections → AI engines**, choose **Manage on this Mac** and look for **Expert recommendations**.
+
+Codex can suggest expert agents without a reminder. Choose **Enable reminder** for a fixed session-start reminder or **Turn off reminder** to stop it and keep ordinary suggestions. The reminder itself reads no prompts or files. For a new brief, Codex can send a short, non-identifying summary and format hints to Tukido. Ask for direct or offline work to skip the lookup.
+
+If Codex offers a code, click the Tukido icon in the Mac menu bar and choose **Review proposal** with that code. You choose the file and confirm any run in Tukido Desktop.
+
+### Manage your agents
 
 - [Build an agent](https://app.implexa.ai/create) from a description or playbook.
 - [Your agents](https://app.implexa.ai/workflows?tab=manage) to start a run or manage schedules.

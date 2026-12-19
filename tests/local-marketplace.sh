@@ -21,6 +21,20 @@ assert.equal(plugin?.enabled, true);
 assert.equal(plugin.version, version);
 assert.equal(fs.realpathSync(plugin.source.path), process.cwd());
 const cache = path.join(process.env.CODEX_HOME, 'plugins/cache/implexa/implexa', version);
+const descriptor = JSON.parse(fs.readFileSync(path.join(cache, '.codex-plugin/plugin.json'), 'utf8'));
+assert.equal(descriptor.name, 'implexa');
+assert.equal(descriptor.interface.displayName, 'Tukido');
+assert.equal(descriptor.author.name, 'Tukido');
+assert.equal(require('./.agents/plugins/marketplace.json').interface.displayName, 'Tukido');
+for (const file of ['README.md', 'skills/help/SKILL.md']) {
+  const guide = fs.readFileSync(path.join(cache, file), 'utf8');
+  assert.match(guide, /Settings → Connections → AI engines.*Manage on this Mac/);
+  assert.match(guide, /Expert recommendations/);
+  assert.match(guide, /Enable reminder/);
+  assert.match(guide, /Turn off reminder/);
+  assert.match(guide, /without a reminder/);
+  assert.doesNotMatch(guide, /\bImplexa\b|curl\s|\bTerminal\b|\/hooks\b/);
+}
 for (const name of ['produce-videos-animations-decks-and-reports', 'create-pdf-reports-and-slide-decks']) {
   const skill = path.join('skills', name, 'SKILL.md');
   const installedSkill = fs.readFileSync(path.join(cache, skill), 'utf8');

@@ -1,5 +1,5 @@
 ---
-description: 'Find and run the best-fit skill OR whole-job workflow for what the user wants to do, searching the user''s personal/org library, their own saved + generated workflows, AND the cross-vendor skill graph (Anthropic, Smithery, ClawHub, Skills.sh, GitHub, agentskills, Cursor, Continue) ranked together. When a whole-job workflow matches the intent, LEAD with it (apply_workflow) and offer to schedule it; individual skills are the à la carte ingredients below. Use when the user says "find me a skill for X", "implexa, find me X", "do I have a skill for X", "is there a skill that does X", "run my X skill", "use my X workflow", "implexa run X", "apply skill X", "find a skill", "search skills", "what skills do I have for X", "use my skill", "run a saved workflow", "use the X one", or invokes /implexa:run with a description. THE unified recommender entry point. Personal/team library matches are tagged [personal] or [team] and apply via apply_org_skill. Cross-vendor matches are tagged [anthropic]/[smithery]/[clawhub]/[skills-sh]/[agentskills]/[github]/[cursor]/[continue] and apply inline via apply_recommended_skill. Both kinds rank against the same query. The user doesn''t need to know which source has what; they ask, they get the best matches. ALWAYS prefer this path over going directly to other MCP tools when the user implies they want to USE an existing skill (vs build a new one from scratch).'
+description: 'Find and run the best-fit skill OR whole-job workflow for what the user wants to do, searching the user''s personal/org library, their own saved + generated workflows, AND the cross-vendor skill graph (Anthropic, Smithery, ClawHub, Skills.sh, GitHub, agentskills, Cursor, Continue) ranked together. When a whole-job workflow matches the intent, LEAD with it (apply_workflow) and offer to schedule it; individual skills are the à la carte ingredients below. Use when the user says "find me a skill for X", "Tukido, find me X", "do I have a skill for X", "is there a skill that does X", "run my X skill", "use my X workflow", "Tukido run X", "apply skill X", "find a skill", "search skills", "what skills do I have for X", "use my skill", "run a saved workflow", "use the X one", or invokes /implexa:run with a description. THE unified recommender entry point. Personal/team library matches are tagged [personal] or [team] and apply via apply_org_skill. Cross-vendor matches are tagged [anthropic]/[smithery]/[clawhub]/[skills-sh]/[agentskills]/[github]/[cursor]/[continue] and apply inline via apply_recommended_skill. Both kinds rank against the same query. The user doesn''t need to know which source has what; they ask, they get the best matches. ALWAYS prefer this path over going directly to other MCP tools when the user implies they want to USE an existing skill (vs build a new one from scratch).'
 ---
 
 # Run a skill (unified recommender)
@@ -20,7 +20,7 @@ the chosen entry's source.
 
 This is the architectural unification that resolves the routing collision
 discovered during P2.2 smoke test. Claude Code's slash-command intent
-classifier routes "implexa, find me X" to /implexa:run regardless of
+classifier routes "Tukido, find me X" to /implexa:run regardless of
 phrasing, so /implexa:run IS the unified recommender. One mental model,
 one entry point.
 
@@ -29,7 +29,7 @@ one entry point.
 Did the user give a query (a skill name, topic, vague description), or did
 they invoke /implexa:run with no description?
 
-- **Query given** ("find me a skill for cold outreach", "implexa, find me
+- **Query given** ("find me a skill for cold outreach", "Tukido, find me
   X", "run my triage skill", "use the prospecting one", "is there a
   skill for hubspot integration") → Step 2 (parallel query)
 - **No query** (just `/implexa:run` or "let me pick a skill to run") →
@@ -38,7 +38,7 @@ they invoke /implexa:run with no description?
 Don't strip articles like "my" / "the" / "a", those are part of how users
 naturally describe what they want. Pass the substantive words as the query:
 "find me a skill for cold outreach" gives query "cold outreach", "the triage
-one" gives query "triage", "use my Implexa skill for outreach" gives query
+one" gives query "triage", "use my Tukido skill for outreach" gives query
 "outreach".
 
 ## Step 2, query both backends in parallel
@@ -70,7 +70,7 @@ the most common cause of a noisy 10+ tool run for what should be 2-3 calls.
 
 ## Step 2.4, whole-job workflow (lead with this when one matches)
 
-If `recommend_skills_for_context` returned a `workflow_candidate`, the user's intent maps to a WHOLE JOB implexa can run end to end — not just a single skill. This is the highest-value surface: **LEAD with it**, above the module card and above the merged skill list.
+If `recommend_skills_for_context` returned a `workflow_candidate`, the user's intent maps to a WHOLE JOB Tukido can run end to end — not just a single skill. This is the highest-value surface: **LEAD with it**, above the module card and above the merged skill list.
 
 1. Render the offer in one honest line — what they get + real proof. Use the candidate's fields:
    - `workflow_candidate.workflow.name`, `.outcome`, `.cadence`, `.step_count`
@@ -97,10 +97,10 @@ before you write any implementation from memory:
    scorecard).
 2. Render a compact card, then the `caveat` on its own line:
    ```
-   implexa verified: <pkg> <version> · <license> · <signed|declared> · <N CVEs> · scorecard <x>
+   Verified by Tukido · <pkg> <version> · <license> · <signed|declared> · <N CVEs> · scorecard <x>
    caveat: <module_candidate.module.caveat>
    ```
-3. The `module_candidate.paired_skill` (an [implexa] entry, the procedure bound
+3. The `module_candidate.paired_skill` (an entry with source ID `implexa`, the procedure bound
    to the verified module) is your #1 recommendation. The cross-vendor matches
    from Step 3 sit BELOW it as alternatives.
 4. On the user's go, apply the paired skill via `apply_recommended_skill` with
@@ -373,16 +373,12 @@ When in doubt, render the list and let the user pick.
 
 Three entry points, clear semantics:
 
-1. **`/implexa:run` (this one)** OR **"implexa, find me X"** OR **"do I
+1. **`/implexa:run` (this one)** OR **"Tukido, find me X"** OR **"do I
    have a skill for X"** → unified recommender, both sources, ranked.
-2. **`/implexa:suggest`** → pull-buffer of ambient matches that fired
-   silently during recent prompts.
+2. **`/implexa:suggest`** → retrieve recent recommendations or search for a skill.
 3. **`/implexa:record`** → capture a new skill from demonstration.
 
-No competing paths. The "implexa as a verb" claim is preserved because
-"implexa, find me X" still works (Claude Code's slash-command router
-points it here). One mental model. One authoritative answer regardless
-of phrasing.
+Treat the legacy name `implexa` in a request as the same product. Use Tukido in replies.
 
 ## Error handling
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.29.9
+
+- Show Tukido in Codex and guide Mac users through **Expert recommendations** in Desktop setup and Settings. Explain how to turn the optional session reminder on or off without affecting ordinary suggestions.
+- Keep existing plugin IDs, MCP connections and scheduled commands unchanged.
+
 ## 0.29.8
 
 - Check production options directly in the PDF and slide skill, including board reports from spreadsheets and decks from outlines. Use the same privacy, budget and review rules as the video skill.
@@ -25,13 +30,13 @@
 
 - Show Tukido as the Codex plugin display name.
 
-All notable changes to the Implexa Codex plugin.
+All notable changes to the Tukido Codex plugin.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 > **Note:** the plugin is a thin wrapper that pins skills and points at the
-> Implexa Desktop's local authenticated MCP broker (stdio transport). Backend
+> Tukido Desktop's local authenticated MCP broker (stdio transport). Backend
 > tool changes propagate to all clients without a plugin
 > release. Only changes to skills, the plugin manifest, or install scripts
 > warrant a version bump.
