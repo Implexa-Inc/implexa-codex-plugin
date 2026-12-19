@@ -1,6 +1,6 @@
 {
   "name": "implexa",
-  "version": "0.29.7",
+  "version": "0.29.8",
   "description": "Connect Codex to Tukido so you can run your agents with Codex and manage their work in the Tukido app.",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",

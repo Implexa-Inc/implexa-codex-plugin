@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.29.8
+
+- Check production options directly in the PDF and slide skill, including board reports from spreadsheets and decks from outlines. Use the same privacy, budget and review rules as the video skill.
+- Offer an optional static session reminder for Codex on Mac. No prompt hook or trust change.
+
 ## 0.29.7
 
 - Make PDF, chart and presentation requests easier to recognize alongside video briefs. Both use the same expert lookup.

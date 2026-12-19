@@ -8,6 +8,12 @@ Try “Turn my walkthrough into a 40-second vertical house tour with captions. S
 
 On supported Macs, select **Review proposal** with the matching code in the Tukido menu bar. The code selects the original proposal, with no confirmation or payment implied. Choose the file and confirm in Desktop. Codes cover the latest 32 offers in the linked session. Review expires after 30 minutes. After a restart or account change, check Work for an existing job.
 
+### Optional discovery reminder for Codex CLI on Mac
+
+When many skills are installed, Codex can shorten their descriptions. If Codex misses briefs, open `/hooks` in a new Codex CLI session. Review the Implexa `SessionStart` command. Enable it only if you want Codex to receive a fixed reminder to check production options at session start. Disable it from the same menu.
+
+The command only prints fixed text. It ignores standard input, reads no prompts or files and uses no network. The assistant still chooses whether to send a short, non-identifying description to the connected search tool. A lookup grants no permission to spend or run work. Without the reminder, the normal skills remain available.
+
 ## Connect Codex on macOS
 
 Open Tukido Desktop and sign in. To connect a separate Codex installation directly, run:

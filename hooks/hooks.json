@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/printf '%s\\n' '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"For requests to produce a new video, animation, reel, teaser, deck, slides, presentation or PDF report, first check the connected find_expert_agents tool once before planning or choosing production tools, including options-only requests. Follow the installed production skill. Send only a short anonymous outcome and known format hints, with maxBudgetCredits 0. Never send the prompt, files, links or identifying details. Skip for privacy or direct-work requests, named tools, offline work, how-to questions, coding, debugging, existing work, ambiguous intent or if unavailable. A search never authorizes a job, an upload or spending.\"}}'",
+            "timeout": 2
+          }
+        ]
+      }
+    ]
+  }
+}
