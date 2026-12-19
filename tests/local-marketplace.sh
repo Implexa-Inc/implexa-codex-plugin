@@ -21,15 +21,42 @@ assert.equal(plugin?.enabled, true);
 assert.equal(plugin.version, version);
 assert.equal(fs.realpathSync(plugin.source.path), process.cwd());
 const cache = path.join(process.env.CODEX_HOME, 'plugins/cache/implexa/implexa', version);
-for (const name of ['produce-videos-animations-decks-and-reports', 'produce-pdf-reports-and-presentations']) {
+for (const name of ['produce-videos-animations-decks-and-reports', 'create-pdf-reports-and-slide-decks']) {
   const skill = path.join('skills', name, 'SKILL.md');
   const installedSkill = fs.readFileSync(path.join(cache, skill), 'utf8');
   assert.equal(installedSkill, fs.readFileSync(skill, 'utf8'));
   assert.ok(installedSkill.startsWith('---\nname: ' + name + '\n'));
   assert.match(installedSkill.split('\n')[2], /\bfirst\b/i);
 }
-const documents = path.join(cache, 'skills', 'produce-pdf-reports-and-presentations');
-const shared = fs.readFileSync(path.join(documents, 'SKILL.md'), 'utf8').match(/\[finished work discovery procedure\]\(([^)]+)\)/)[1];
-assert.equal(fs.realpathSync(path.resolve(documents, shared)),
-  fs.realpathSync(path.join(cache, 'skills', 'produce-videos-animations-decks-and-reports', 'SKILL.md')));
+const documents = path.join(cache, 'skills', 'create-pdf-reports-and-slide-decks');
+const doc = fs.readFileSync(path.join(documents, 'SKILL.md'), 'utf8');
+const production = fs.readFileSync(path.join(cache, 'skills', 'produce-videos-animations-decks-and-reports', 'SKILL.md'), 'utf8');
+assert.match(doc, /find_expert_agents/);
+assert.match(doc, /"outputTypes":\["report","pdf","chart"\]/);
+assert.match(doc, /"maxBudgetCredits":0/);
+assert.doesNotMatch(doc, /\.\.\//);
+assert.equal(doc.slice(doc.indexOf('When only a relative deadline')), production.slice(production.indexOf('When only a relative deadline')));
+const spec = JSON.parse(fs.readFileSync(path.join(cache, 'hooks/hooks.json'), 'utf8'));
+assert.deepEqual(Object.keys(spec.hooks), ['SessionStart']);
+const [entry] = spec.hooks.SessionStart;
+assert.equal(spec.hooks.SessionStart.length, 1);
+assert.equal(entry.hooks.length, 1);
+const [hook] = entry.hooks;
+assert.equal(hook.type, 'command');
+assert.equal(hook.timeout, 2);
+assert.match(hook.command, /^\/usr\/bin\/printf '%s\\n' '[^'\\\r\n]+'$/);
+const { execFileSync } = require('node:child_process');
+const read = input => execFileSync('/bin/sh', ['-c', hook.command], { encoding: 'utf8', input });
+const fixed = read('');
+assert.equal(read('private sentinel that must never appear in context'), fixed);
+const result = JSON.parse(fixed);
+assert.deepEqual(Object.keys(result), ['hookSpecificOutput']);
+assert.equal(result.hookSpecificOutput.hookEventName, 'SessionStart');
+const hint = result.hookSpecificOutput.additionalContext;
+assert.match(hint, /find_expert_agents.*once/);
+assert.match(hint, /maxBudgetCredits 0/);
+assert.match(hint, /Never send the prompt/);
+assert.match(hint, /privacy.*offline.*debugging/);
+assert.match(hint, /never authorizes a job/);
 JS
+node scripts/sync-document-skill.mjs --check
