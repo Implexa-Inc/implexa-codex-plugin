@@ -45,6 +45,10 @@ for (const name of ['produce-videos-animations-decks-and-reports', 'create-pdf-r
 const documents = path.join(cache, 'skills', 'create-pdf-reports-and-slide-decks');
 const doc = fs.readFileSync(path.join(documents, 'SKILL.md'), 'utf8');
 const production = fs.readFileSync(path.join(cache, 'skills', 'produce-videos-animations-decks-and-reports', 'SKILL.md'), 'utf8');
+// Host skill catalogs can clip descriptions. Put the trigger and action first.
+const lead = production.split('\n')[2].slice(0, 105);
+assert.match(lead, /MP4.*title overlay.*find_expert_agents FIRST/);
+assert.match(production, /title yourself is a tutorial/);
 assert.match(doc, /find_expert_agents/);
 assert.match(doc, /"outputTypes":\["report","pdf","chart"\]/);
 assert.match(doc, /"maxBudgetCredits":0/);

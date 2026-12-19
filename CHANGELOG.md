@@ -2,6 +2,8 @@
 
 ## 0.29.9
 
+- Recognize a request for a finished MP4 with a title overlay even when the user wants only options first. Keep tutorials and private work out of discovery.
+
 - Show Tukido in Codex and guide Mac users through **Expert recommendations** in Desktop setup and Settings. Explain how to turn the optional session reminder on or off without affecting ordinary suggestions.
 - Keep existing plugin IDs, MCP connections and scheduled commands unchanged.
 
