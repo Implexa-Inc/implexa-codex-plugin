@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.29.6
+
+- Check production options before planning videos, animations, decks and reports. Show the exact menu bar reference when Desktop supplies one. Keep the original review link on older versions.
+
 ## 0.29.5
 
 - Include the Codex marketplace manifest so the plugin list can load the installed Tukido skills.
