@@ -2,6 +2,12 @@
 
 Build an agent from a playbook, find one trained by an expert, or start work with one of your own in the [Tukido app](https://app.implexa.ai). This integration connects Codex to Tukido so it can run your agents. Review results, answer questions, and manage schedules in Tukido.
 
+## Ask for a finished file
+
+Try “Turn my walkthrough into a 40-second vertical house tour with captions. Show me my options first.” The plugin guides the assistant to check for a suitable expert before planning. The check sends a short description and format hints to Tukido. It requires no file, paid operation or new job. Ask for offline or direct work to skip the lookup.
+
+On supported Macs, select **Review proposal** with the matching code in the Tukido menu bar. The code selects the original proposal, with no confirmation or payment implied. Choose the file and confirm in Desktop. Codes cover the latest 32 offers in the linked session. Review expires after 30 minutes. After a restart or account change, check Work for an existing job.
+
 ## Connect Codex on macOS
 
 Open Tukido Desktop and sign in. To connect a separate Codex installation directly, run:
