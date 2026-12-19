@@ -8,7 +8,7 @@ The user wants to turn the work into something reusable — properly structured,
 
 ## Phase 0a — Skill or workflow? (decide this FIRST)
 
-Implexa captures two kinds of reusable thing:
+Tukido captures two kinds of reusable thing:
 
 - **Skill** — ONE cohesive procedure, a single job done one way ("draft my HN comments", "warm up a renewal"). Saved as a structured SKILL.md. Use branches A / B / C below.
 - **Workflow** — a MULTI-STEP CHAIN that stitches several distinct skills/tools toward one outcome ("research the topic → write the script → render the reel → draft the caption"). Saved as an ordered, **schedulable** artifact via `capture_workflow`. Use **Branch W**.
@@ -172,15 +172,15 @@ Confirm to the user: *"Recording. Just do your work normally — every external-
 
 This is the **observation phase**. Do exactly what the user asks. Run whatever tools they need. Three capture surfaces are running simultaneously:
 
-1. **external-data tool calls** — automatic. Every Implexa MCP tool you invoke is appended to the demo trace via the session logger. You don't have to do anything.
-2. **Non-Implexa actions** — manual. Any time you use a non-external-data tool (WebSearch, Read, Bash, Write, browser MCP, computer-use, anything outside the Implexa surface), or the user pastes data, or you make a non-obvious decision in your head — call **`record_demo_note`** with a one-sentence summary BEFORE continuing. Example: `record_demo_note({toolName: "web_search", noteText: "Searched G2 for competitor pricing on Snowflake."})`. Silent no-op if no recording active, so safe to call defensively.
-3. **Host-forwarded transcript** — automatic if the user has the Implexa hooks installed in `~/.claude/settings.json`. Every user prompt and assistant response gets forwarded to the backend and stored on the demo. Nothing you need to do.
+1. **external-data tool calls** — automatic. Every Tukido MCP tool you invoke is appended to the demo trace via the session logger. You don't have to do anything.
+2. **Non-Tukido actions** — manual. Any time you use a non-external-data tool (WebSearch, Read, Bash, Write, browser MCP, computer-use, anything outside the Tukido surface), or the user pastes data, or you make a non-obvious decision in your head — call **`record_demo_note`** with a one-sentence summary BEFORE continuing. Example: `record_demo_note({toolName: "web_search", noteText: "Searched G2 for competitor pricing on Snowflake."})`. Silent no-op if no recording active, so safe to call defensively.
+3. **Host-forwarded transcript** — automatic if the user has the Tukido hooks installed in `~/.claude/settings.json`. Every user prompt and assistant response gets forwarded to the backend and stored on the demo. Nothing you need to do.
 
 **Do NOT**:
 - Tell the user what to do next (let them lead)
 - Run extra tools "for completeness" (they'll dilute the skill)
 - Add commentary about "this would make a great skill" (annoying)
-- Skip `record_demo_note` for non-Implexa actions — without it the resulting skill won't reflect what you actually did
+- Skip `record_demo_note` for non-Tukido actions — without it the resulting skill won't reflect what you actually did
 
 **Do**:
 - Execute their requests precisely
@@ -307,7 +307,7 @@ Tell them: *"saved. you can schedule it anytime with `/implexa:schedule <slug>`.
 **Notes**:
 - Default destination is `{ type: "dashboard" }`. Do NOT ask about Slack here. The user can layer Slack on later via `/implexa:schedule`.
 - If `schedule_skill` fails (bad parse, unknown skill, etc.), surface the error and offer to retry with a different cadence. Don't block the rest of the post-save flow.
-- If `mcp__scheduled-tasks__create_scheduled_task` is unavailable, the Implexa manifest is still saved — tell the user they can run `/implexa:run-scheduled <id>` manually.
+- If `mcp__scheduled-tasks__create_scheduled_task` is unavailable, the Tukido manifest is still saved — tell the user they can run `/implexa:run-scheduled <id>` manually.
 
 ### Step 3g — Offer to share
 
@@ -334,7 +334,7 @@ When the call returns, render the URL prominently (full URL, with the gate descr
 
 - **The interview is the magic.** Skip it and you produce a flat prompt. Walk through it and you produce a structured skill. Always do the interview unless the user explicitly says "skip it".
 - **The schedule prompt is bundled.** Step 3f.5 is mandatory whenever finalize returns a `recommendedCadences` field. Don't skip it. Most users don't know `/implexa:schedule` exists; surfacing the 4 cadences at the moment of save is what converts "saved a skill" → "saved a habit".
-- **Three capture surfaces — use all three.** external-data tool calls (automatic), non-Implexa actions via `record_demo_note` (manual — your job), and host-forwarded transcript (automatic via hooks). If you skip `record_demo_note` after a WebSearch, that step vanishes from the skill.
+- **Three capture surfaces — use all three.** external-data tool calls (automatic), non-Tukido actions via `record_demo_note` (manual — your job), and host-forwarded transcript (automatic via hooks). If you skip `record_demo_note` after a WebSearch, that step vanishes from the skill.
 - **`record_demo_note` is cheap.** One sentence summary, fire-and-forget, silently drops if no demo is running. Call it generously. Better to overlog than to leave a gap in the procedure.
 - **The "anything else?" question is required.** After `end_demonstration` and before `interview_for_skill`, always ask the user the free-text question. The user may skip; that's fine. But don't skip *asking*.
 - **Decision notes matter.** When you make a routing choice (LinkedIn over Twitter, this CRM filter over that one), say so briefly in your response AND `record_demo_note` it. Those notes get logged as decisions and become conditionals in the final skill.

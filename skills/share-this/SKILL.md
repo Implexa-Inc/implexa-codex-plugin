@@ -73,7 +73,7 @@ For **team mode**:
    Only @{domain} email addresses can install. Anyone else hitting this link
    will see the preview but be blocked at the install step.
 
-   Track views + installs in your Implexa dashboard.
+   Track views + installs in your Tukido dashboard.
 ```
 
 For **public mode**:
@@ -84,7 +84,7 @@ For **public mode**:
    Anyone with this URL can preview and install. PII has been removed from
    the public payload — your workflow + sample data become visible to other orgs.
 
-   Track views + installs in your Implexa dashboard.
+   Track views + installs in your Tukido dashboard.
 ```
 
 ## Step 6 — Suggest distribution

@@ -1,5 +1,5 @@
 ---
-description: 'Suggest skills for what the user is working on. Two modes: (1) ACTIVE SEARCH if the user supplied a query ("suggest skills for social media", "find me something for cold email"), runs a fresh cross-vendor search AND merges in their buffered matches. (2) PASSIVE PULL if no query, just shows the recent recommendation buffer (what implexa noticed silently). Trigger phrases: "show me what implexa noticed", "what did implexa find", "implexa recommendations", "implexa picks", "implexa what do you have", "what''s implexa got for me", "suggest a skill for X", "is there a skill for X", or invokes $implexa-suggest with or without args. Each entry shows the skill name, source registry, fit reason, prompt excerpt, and source URL. The user can pick one to apply inline.'
+description: 'Suggest skills for what the user is working on. Two modes: (1) ACTIVE SEARCH if the user supplied a query ("suggest skills for social media", "find me something for cold email"), runs a fresh cross-vendor search AND merges in their buffered matches. (2) PASSIVE PULL if no query, just shows recent Tukido recommendations. Trigger phrases: "show me what Tukido noticed", "what did Tukido find", "Tukido recommendations", "Tukido picks", "Tukido what do you have", "what''s Tukido got for me", "suggest a skill for X", "is there a skill for X", or invokes $implexa-suggest with or without args. Each entry shows the skill name, source registry, fit reason, prompt excerpt, and source URL. The user can pick one to apply inline.'
 ---
 
 # Choose the suggestion path
@@ -11,7 +11,7 @@ For a finished video, animation, slide deck or report, follow [finished work](..
 Dual-mode skill recommender:
 
 - **active search**: if the user provided a query (open-ended question like "suggest a skill for social media" or "is there a strong skill for X"), do a fresh cross-vendor recommender call AND merge in any buffered matches the user might already have. This is the common case from the slash-command menu.
-- **passive pull**: if the user invoked /implexa:suggest with NO args (just wants to see what implexa has been silently noticing), skip the fresh search and only show the buffer. Common case from the ambient recommender's UserPromptSubmit hook in Claude Code.
+- **passive pull**: if the user invoked /implexa:suggest with NO args (just wants to see recent Tukido suggestions), skip the fresh search and only show the buffer.
 
 The buffer lives server-side as of 2026-05-27 (not a local file), so this skill works the same across Claude Code, Codex, and any other MCP-compatible host.
 
@@ -100,7 +100,7 @@ Build the unified list:
    - Render buffer entries only (no fresh search needed).
 4. If both modes return nothing usable, respond:
 
-   > implexa didn't find anything strong for that. either rephrase (more specific verbs/tools/outcomes), or check the full index at https://implexa.ai/search
+   > Tukido didn't find a close match. Try naming the tool or result you need, or browse https://implexa.ai/search
 
    No padding, no apologies.
 
@@ -109,7 +109,7 @@ Build the unified list:
 Use this format:
 
 ```
-here's what implexa found for "<query if active, else 'you' if passive>":
+Here's what Tukido found for "<query if active, else 'you' if passive>":
 
 1. **<name>** (<source>): <fit_reason>
    score: <score if present, else "buffered">
@@ -119,7 +119,7 @@ here's what implexa found for "<query if active, else 'you' if passive>":
    ...
 ```
 
-Voice rules apply: lowercase, tech-bro X cadence, no em-dashes anywhere in your reply. Use commas, periods, colons, parens, or standard hyphens. The em-dash (the long horizontal punctuation mark) is the strongest AI tell, banned in user-facing output.
+Keep the reply brief and use the name Tukido with a capital T.
 
 ## Step 4, offer to apply one inline
 
@@ -138,7 +138,7 @@ If the user says "skip" or picks no entry, do nothing.
 
 ## What this command IS NOT
 
-- It is NOT a search box. To search, the user types `implexa, find me a skill for X` (which calls `recommend_skills_for_context` directly; that call ALSO gets logged to the server buffer with `source='explicit'` so it shows up here later).
+- It is NOT a search box. To search, the user types `Tukido, find me a skill for X` (which calls `recommend_skills_for_context` directly; that call ALSO gets logged to the server buffer with `source='explicit'` so it shows up here later).
 - It is NOT a way to discover skills the recommender hasn't already buffered. If the user wants to browse the full index, point them at the dashboard or `clawhub.ai` / `smithery.ai` / `skills.sh` directly.
 - It is NOT an install command. It's a retrieval surface that ends with an optional apply step.
 

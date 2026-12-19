@@ -1,10 +1,10 @@
 ---
-description: 'Internal callback skill invoked by your agent''s scheduled-tasks runtime when a recurring Implexa schedule fires. Use ONLY when the agent is dispatched via a scheduled task with a prompt like "/implexa:run-scheduled <uuid>" — humans should not invoke this directly. THE Implexa scheduler execution path — resolves the manifest, executes the underlying skill, persists output + delivers to Slack/dashboard. Pairs with /implexa:schedule (registration) and forms the callback half of the scheduler primitive.'
+description: 'Internal callback skill invoked by your agent''s scheduled-tasks runtime when a recurring Tukido schedule fires. Use ONLY when the agent is dispatched via a scheduled task with a prompt like "/implexa:run-scheduled <uuid>" — humans should not invoke this directly. THE Tukido scheduler execution path — resolves the manifest, executes the underlying skill, persists output + delivers to Slack/dashboard. Pairs with /implexa:schedule (registration) and forms the callback half of the scheduler primitive.'
 ---
 
 # Run a scheduled skill (internal callback)
 
-Invoked by your agent's `scheduled-tasks` runtime when a recurring Implexa schedule fires. The user does NOT invoke this directly. It exists so the registered cron prompt is a single-token slash command (reliable for the agent) instead of a multi-step natural-language instruction.
+Invoked by your agent's `scheduled-tasks` runtime when a recurring Tukido schedule fires. The user does NOT invoke this directly. It exists so the registered cron prompt is a single-token slash command (reliable for the agent) instead of a multi-step natural-language instruction.
 
 Argument: `<scheduled_skill_id>` (a UUID, passed positionally).
 
@@ -163,7 +163,7 @@ This step applies whenever Step 2 needed a signed-in account and could not reach
 
 3. **Record the unreachable account** so both the dashboard Connections section AND the run-state surface show it. Collect each one and pass it to `record_scheduled_run` in Step 3 as `unreachableAccounts` (see the shape there). The backend fans this out: it stamps the `skill_runs` row (run-state) and upserts the account as `unreachable` in the Connections registry (so Connections shows the red marker without waiting for the desktop to re-verify).
 
-4. **Make the output specific.** `outputMarkdown` should name the account and the fix, e.g.: `Could not reach <account> in any paired Chrome profile, so this run is incomplete. Sign it into your dedicated Implexa profile (app.implexa.ai/connections), then it will run clean next fire.`
+4. **Make the output specific.** `outputMarkdown` should name the account and the fix, e.g.: `Could not reach <account> in any paired Chrome profile, so this run is incomplete. Sign it into your dedicated Tukido profile (app.implexa.ai/connections), then it will run clean next fire.`
 
 ## Step 3 — Persist + deliver
 

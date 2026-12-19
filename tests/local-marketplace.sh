@@ -21,6 +21,20 @@ assert.equal(plugin?.enabled, true);
 assert.equal(plugin.version, version);
 assert.equal(fs.realpathSync(plugin.source.path), process.cwd());
 const cache = path.join(process.env.CODEX_HOME, 'plugins/cache/implexa/implexa', version);
+const descriptor = JSON.parse(fs.readFileSync(path.join(cache, '.codex-plugin/plugin.json'), 'utf8'));
+assert.equal(descriptor.name, 'implexa');
+assert.equal(descriptor.interface.displayName, 'Tukido');
+assert.equal(descriptor.author.name, 'Tukido');
+assert.equal(require('./.agents/plugins/marketplace.json').interface.displayName, 'Tukido');
+for (const file of ['README.md', 'skills/help/SKILL.md']) {
+  const guide = fs.readFileSync(path.join(cache, file), 'utf8');
+  assert.match(guide, /Settings → Connections → AI engines.*Manage on this Mac/);
+  assert.match(guide, /Expert recommendations/);
+  assert.match(guide, /Enable reminder/);
+  assert.match(guide, /Turn off reminder/);
+  assert.match(guide, /without a reminder/);
+  assert.doesNotMatch(guide, /\bImplexa\b|curl\s|\bTerminal\b|\/hooks\b/);
+}
 for (const name of ['produce-videos-animations-decks-and-reports', 'create-pdf-reports-and-slide-decks']) {
   const skill = path.join('skills', name, 'SKILL.md');
   const installedSkill = fs.readFileSync(path.join(cache, skill), 'utf8');
@@ -31,6 +45,10 @@ for (const name of ['produce-videos-animations-decks-and-reports', 'create-pdf-r
 const documents = path.join(cache, 'skills', 'create-pdf-reports-and-slide-decks');
 const doc = fs.readFileSync(path.join(documents, 'SKILL.md'), 'utf8');
 const production = fs.readFileSync(path.join(cache, 'skills', 'produce-videos-animations-decks-and-reports', 'SKILL.md'), 'utf8');
+// Host skill catalogs can clip descriptions. Put the trigger and action first.
+const lead = production.split('\n')[2].slice(0, 105);
+assert.match(lead, /MP4.*title overlay.*find_expert_agents FIRST/);
+assert.match(production, /title yourself is a tutorial/);
 assert.match(doc, /find_expert_agents/);
 assert.match(doc, /"outputTypes":\["report","pdf","chart"\]/);
 assert.match(doc, /"maxBudgetCredits":0/);

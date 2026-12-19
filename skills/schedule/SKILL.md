@@ -1,12 +1,12 @@
 ---
-description: 'Schedule any installed skill to run on a recurring schedule (daily, weekly, hourly) with output delivered to the Implexa dashboard or to a Slack channel via incoming webhook. Use when the user says "schedule this skill", "run X daily", "every morning run Y", "set up a daily standup", "auto-run my morning brief", "run hackernews-and-x-comment-drafter every day at 9am", or invokes /implexa:schedule. THE Implexa-native scheduling primitive — replaces ad-hoc "schedule this for me" requests with a real registered manifest, persistent output log, and optional Slack delivery. Wraps Claude Code''s scheduled-tasks MCP with the manifest + destination layer Claude alone doesn''t provide.'
+description: 'Schedule any installed skill to run on a recurring schedule (daily, weekly, hourly) with output delivered to the Tukido dashboard or to a Slack channel via incoming webhook. Use when the user says "schedule this skill", "run X daily", "every morning run Y", "set up a daily standup", "auto-run my morning brief", "run hackernews-and-x-comment-drafter every day at 9am", or invokes /implexa:schedule. THE Tukido-native scheduling primitive — replaces ad-hoc "schedule this for me" requests with a real registered manifest, persistent output log, and optional Slack delivery. Wraps Claude Code''s scheduled-tasks MCP with the manifest + destination layer Claude alone doesn''t provide.'
 ---
 
 # Schedule a skill to run recurringly
 
-Register a recurring run for any skill in the user's library. The output gets persisted to the Implexa dashboard (always-on) and optionally posted to a Slack channel via incoming webhook.
+Register a recurring run for any skill in the user's library. The output gets persisted to the Tukido dashboard (always-on) and optionally posted to a Slack channel via incoming webhook.
 
-This skill **wraps** Claude Code's `scheduled-tasks` MCP. Implexa stores the manifest (what's scheduled, when, where it goes); Claude Code's runtime owns the cron firing; when the task fires, it invokes the wrapper skill `/implexa:run-scheduled` which executes the real skill and persists the output.
+This skill **wraps** Claude Code's `scheduled-tasks` MCP. Tukido stores the manifest (what's scheduled, when, where it goes); Claude Code's runtime owns the cron firing; when the task fires, it invokes the wrapper skill `/implexa:run-scheduled` which executes the real skill and persists the output.
 
 ---
 
@@ -36,7 +36,7 @@ Extract three things from the user's free-form input:
 
   Target is the channel: `"#standup"`, `"#general"`, a channel ID like `"C0123456789"`, or a DM ID like `"D012345678"`.
 
-  **(c) `{ type: "slack-webhook", target: "<webhook-url>" }`** — fallback when the user has a Slack incoming-webhook URL ready (e.g. they pasted one, or they're using a different agent that doesn't have a Slack plugin). The Implexa backend POSTs to the URL server-side; works without Claude in the loop.
+  **(c) `{ type: "slack-webhook", target: "<webhook-url>" }`** — fallback when the user has a Slack incoming-webhook URL ready (e.g. they pasted one, or they're using a different agent that doesn't have a Slack plugin). The Tukido backend POSTs to the URL server-side; works without Claude in the loop.
 
   ## How to choose between slack-plugin and slack-webhook
 
@@ -187,7 +187,7 @@ This is a **recommendation, not a hard block.** You always let the user proceed.
 
    Options: **Connect now (recommended)** / **Schedule anyway**.
 
-   - **Connect now:** the plugin cannot pair Chrome itself (the desktop owns pairing). Steer the user to the Implexa desktop app's "set up your agents' workspace" step, or app.implexa.ai/connections, and tell them to sign each listed account into the **dedicated** profile (the reliable home; main is best-effort backup only). After they say they have done it, re-call `get_connection_status` to VERIFY (do not assume) before finalizing. Repeat until the needed accounts are reachable, or the user chooses to proceed anyway.
+   - **Connect now:** the plugin cannot pair Chrome itself (the desktop owns pairing). Steer the user to Tukido Desktop's "set up your agents' workspace" step, or app.implexa.ai/connections, and tell them to sign each listed account into the **dedicated** profile (the reliable home; main is best-effort backup only). After they say they have done it, re-call `get_connection_status` to VERIFY (do not assume) before finalizing. Repeat until the needed accounts are reachable, or the user chooses to proceed anyway.
    - **Schedule anyway:** continue to Step 3. Carry the unreachable list into Step 4 so the confirmation surfaces it; do not let it vanish.
 
 5. `unknown` (never-verified) accounts are a softer signal than `unreachable`: mention them as "not yet verified, connect to be safe" but do not push as hard as a confirmed-unreachable account.
@@ -200,9 +200,9 @@ Call **`mcp__scheduled-tasks__create_scheduled_task`** with:
 - `cron`: the `cronExpression` from Step 2 (e.g. `"55 8 * * *"`)
 - `timezone`: the `timezone` from Step 2 (e.g. `"UTC"` or the user's IANA tz)
 
-If `create_scheduled_task` returns a task ID, optionally call back into Implexa to attach it (future: `attach_claude_task_id` MCP tool — not required for v1).
+If `create_scheduled_task` returns a task ID, optionally call back into Tukido to attach it (future: `attach_claude_task_id` MCP tool — not required for v1).
 
-If `create_scheduled_task` fails (e.g. MCP not available, permission denied), surface the error clearly and tell the user they can manually paste this prompt into a scheduling tool of their choice. Don't delete the Implexa manifest — they can manually trigger runs via `/implexa:run-scheduled <id>` until they re-register the cron.
+If `create_scheduled_task` fails (e.g. MCP not available, permission denied), surface the error clearly and tell the user they can manually paste this prompt into a scheduling tool of their choice. Don't delete the Tukido manifest — they can manually trigger runs via `/implexa:run-scheduled <id>` until they re-register the cron.
 
 ## Step 4 — Confirm to the user
 
@@ -215,9 +215,9 @@ Render a concise confirmation:
 ```
 
 Where `<destination summary>` is:
-- `Implexa dashboard only` (default)
-- `Slack <channel> + Implexa dashboard` (when `slack-plugin` configured — echo the channel name back)
-- `Slack (via webhook) + Implexa dashboard` (when `slack-webhook` configured — do NOT echo the webhook URL)
+- `Tukido dashboard only` (default)
+- `Slack <channel> + Tukido dashboard` (when `slack-plugin` configured — echo the channel name back)
+- `Slack (via webhook) + Tukido dashboard` (when `slack-webhook` configured — do NOT echo the webhook URL)
 
 Keep it ≤ 4 lines. Do not echo the cron expression unless the user asked for it.
 
@@ -255,7 +255,7 @@ Schedule management is now available from inside Claude Code (no dashboard hop n
 | `schedule_skill` returns ok=false with "slack-webhook destination requires..." | Webhook URL invalid or missing | Ask the user to paste a real `hooks.slack.com/services/...` URL, OR switch to slack-plugin if they meant a channel name. |
 | `schedule_skill` returns ok=false with "slack-plugin destination requires..." | Channel target missing or too short | Ask the user for the channel name (e.g. `#standup`) or paste a channel ID. |
 | User wants slack-plugin but `mcp__plugin_engineering_slack__authenticate` fails | Slack plugin not connected to Claude Code | Tell the user: "Your Slack plugin isn't connected. Run `/mcp` in Claude Code and authenticate the Slack plugin, OR fall back to a `slack-webhook` destination with a `hooks.slack.com` URL." |
-| `mcp__scheduled-tasks__create_scheduled_task` is not available | Claude Code version doesn't expose scheduled-tasks MCP | Tell the user: "The Implexa manifest is saved (id=<id>), but Claude Code's scheduled-tasks MCP isn't available in this session. Run /implexa:run-scheduled <id> manually for now, or upgrade Claude Code and re-register." |
+| `mcp__scheduled-tasks__create_scheduled_task` is not available | Claude Code version doesn't expose scheduled-tasks MCP | Tell the user: "The Tukido manifest is saved (id=<id>), but Claude Code's scheduled-tasks MCP isn't available in this session. Run /implexa:run-scheduled <id> manually for now, or upgrade Claude Code and re-register." |
 | `create_scheduled_task` errors with permission denied | User hasn't granted Claude scheduled-tasks permission | Tell the user: "Claude Code needs permission to create scheduled tasks. Grant it via /mcp, then re-run /implexa:schedule." |
 | Schedule registered but later runs never fire | Cron task lost in Claude Code restart, or user revoked scheduled-tasks permission | Tell the user to check /mcp for the scheduled-tasks server status, then re-run /implexa:schedule to re-register. |
 | `get_connection_status` is not available / returns ok=false (Step 2.8) | Backend Connections read not live in this session | Skip the reachability gate silently and schedule normally. Never block a schedule on a missing reachability read. |

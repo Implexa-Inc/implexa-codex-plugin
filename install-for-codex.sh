@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Implexa Codex plugin installer
+# Tukido Codex plugin installer
 # ──────────────────────────────────────────────────────────────────────────
 # Run with:
 #   curl -fsSL https://core.implexa.ai/install-for-codex.sh | bash
@@ -8,11 +8,11 @@
 # What it does (one-time setup, idempotent — safe to re-run):
 #   1. Checks that codex CLI is installed (or warns you to install it)
 #   2. Installs a secret-free local MCP shim + config (idempotent)
-#   3. Scrubs legacy Implexa MCP credentials from Implexa-owned config/cache
-#   4. Prints verification steps: Codex → $implexa-help
+#   3. Scrubs legacy Tukido MCP credentials from Tukido-owned config/cache
+#   4. Describes how to check Expert recommendations in Tukido Desktop
 #
-# After this script: open Implexa Desktop, sign in, then start a new Codex
-# session and type $implexa-help.
+# After this script: open Tukido Desktop, sign in, then start a new Codex
+# session.
 
 set -e
 
@@ -61,22 +61,22 @@ json_quote() {
 ensure_real_directory() {
   local candidate="$1"
   if [ -L "$candidate" ]; then
-    err "Refusing a symlinked Implexa-owned directory."
+    err "Refusing a symlinked Tukido-owned directory."
     exit 1
   fi
   if [ -e "$candidate" ]; then
-    [ -d "$candidate" ] || { err "An Implexa-owned path is not a directory; refusing to continue."; exit 1; }
+    [ -d "$candidate" ] || { err "A Tukido-owned path is not a directory; refusing to continue."; exit 1; }
   else
-    mkdir "$candidate" || { err "Could not create an Implexa-owned directory."; exit 1; }
+    mkdir "$candidate" || { err "Could not create a Tukido-owned directory."; exit 1; }
   fi
-  [ -d "$candidate" ] && [ ! -L "$candidate" ] || { err "An Implexa-owned directory changed during setup."; exit 1; }
+  [ -d "$candidate" ] && [ ! -L "$candidate" ] || { err "A Tukido-owned directory changed during setup."; exit 1; }
 }
 
 require_real_file_or_absent() {
   local candidate="$1"
   path_exists_or_link "$candidate" || return 0
   [ -f "$candidate" ] && [ ! -L "$candidate" ] || {
-    err "An Implexa-owned file is not a safe regular file; refusing to continue."
+    err "A Tukido-owned file is not a safe regular file; refusing to continue."
     exit 1
   }
 }
@@ -103,7 +103,7 @@ preflight_owned_paths() {
   for version_dir in "$PLUGIN_CACHE_BASE"/*; do
     path_exists_or_link "$version_dir" || continue
     [ -d "$version_dir" ] && [ ! -L "$version_dir" ] || {
-      err "An Implexa cache version is symlinked or unsafe; refusing to continue."
+      err "A Tukido cache version is symlinked or unsafe; refusing to continue."
       exit 1
     }
     for manifest in "$version_dir"/.mcp.json "$version_dir"/.mcp.json.tmp*; do
@@ -113,12 +113,12 @@ preflight_owned_paths() {
 
   if path_exists_or_link "$MARKETPLACE_DIR"; then
     [ -d "$MARKETPLACE_DIR" ] && [ ! -L "$MARKETPLACE_DIR" ] || {
-      err "The Implexa marketplace checkout is symlinked or unsafe; refusing to continue."
+      err "The Tukido marketplace checkout is symlinked or unsafe; refusing to continue."
       exit 1
     }
     if path_exists_or_link "$MARKETPLACE_DIR/.git"; then
       [ -d "$MARKETPLACE_DIR/.git" ] && [ ! -L "$MARKETPLACE_DIR/.git" ] || {
-        err "The Implexa marketplace git directory is symlinked or unsafe; refusing to continue."
+        err "The Tukido marketplace git directory is symlinked or unsafe; refusing to continue."
         exit 1
       }
     fi
@@ -129,23 +129,23 @@ preflight_owned_paths() {
 }
 
 echo ""
-echo "${C_BOLD}Implexa Codex plugin installer${C_RESET}"
+echo "${C_BOLD}Tukido Codex plugin installer${C_RESET}"
 echo ""
 
-# Account credentials belong exclusively to the Implexa Desktop app. Refuse
+# Account credentials belong exclusively to the Tukido Desktop app. Refuse
 # legacy secret-bearing installer flags without ever echoing their values.
 for arg in "$@"; do
   case "$arg" in
-    --api-key|--api-key=*) err "API-key installer flags are no longer accepted. Sign in through Implexa Desktop."; exit 2 ;;
+    --api-key|--api-key=*) err "API-key installer flags are no longer accepted. Sign in through Tukido Desktop."; exit 2 ;;
   esac
 done
 unset IMPLEXA_API_KEY IMPLEXA_INSTALL_TOKEN
 
-# The authenticated broker is currently an Implexa Desktop capability and the
+# The authenticated broker is currently a Tukido Desktop capability and the
 # Desktop app is macOS-only. A successful-looking Linux/WSL install would leave
 # a permanently dead MCP command, so refuse unsupported systems before writing.
 [ "$(/usr/bin/uname -s)" = "Darwin" ] || {
-  err "The managed Implexa Codex connection currently requires Implexa Desktop on macOS."
+  err "The managed Tukido Codex connection currently requires Tukido Desktop on macOS."
   exit 1
 }
 [ -x /usr/bin/plutil ] || { err "macOS plutil is required to validate the plugin manifest."; exit 1; }
@@ -161,11 +161,7 @@ preflight_owned_paths
 
 # ─── 1. Check codex CLI ──────────────────────────────────────────────────
 if ! command -v codex >/dev/null 2>&1; then
-  warn "codex CLI not found. install it first:"
-  echo "    npm install -g @openai/codex"
-  echo "    — or — https://github.com/openai/codex"
-  echo ""
-  echo "Re-run this script after installing codex."
+  warn "Codex CLI was not found. Check Codex in Tukido Desktop under Settings → Connections → AI engines."
   # Non-fatal: user may be running from a context where codex isn't on PATH yet.
   # We still write the config so it's ready when they install codex.
   warn "Continuing anyway — config will be ready when codex is installed."
@@ -174,7 +170,7 @@ else
 fi
 
 # ─── 2. Authentication custody ───────────────────────────────────────────
-# Codex receives only a local, revocable capability. Implexa Desktop holds and
+# Codex receives only a local, revocable capability. Tukido Desktop holds and
 # injects the account credential after binding each connection to the active account.
 # The helper therefore fails closed while Desktop is absent or signed out.
 
@@ -185,7 +181,7 @@ ok "Codex config directory found at $CODEX_DIR"
 # ─── 5. Install secret-free MCP shim + config (idempotent) ──────────────
 #
 # Finder-launched Codex has no safe shell environment for an account bearer
-# token. The Implexa Desktop app owns that credential and exposes a revocable,
+# token. The Tukido Desktop app owns that credential and exposes a revocable,
 # per-app-life Unix-socket capability. Codex receives only this fixed shim path.
 # No account key is written to config, plugin cache, argv, env or logs.
 
@@ -193,7 +189,7 @@ chmod 700 "$IMPLEXA_DIR" "$IMPLEXA_DIR/bin" 2>/dev/null || true
 MCP_SHIM_TMP="$(mktemp "$MCP_SHIM.tmp.XXXXXX")"
 cat > "$MCP_SHIM_TMP" <<'IMPLEXA_CODEX_MCP_SHIM'
 #!/bin/sh
-# Secret-free Codex MCP transport.  The Implexa Desktop app owns the account
+# Secret-free Codex MCP transport.  The Tukido Desktop app owns the account
 # credential and publishes only a short-lived Unix-socket capability.  This
 # shim carries JSON-RPC bytes; it never reads, receives or expands an API key.
 # Unix ownership cannot distinguish Codex from another process running under
@@ -205,7 +201,7 @@ LOCATOR="$HOME/.implexa/codex-mcp.current"
 UID_NOW="$(/usr/bin/id -u)"
 
 refuse() {
-  echo "Implexa MCP is unavailable. Open Implexa, sign in, then retry." >&2
+  echo "Tukido MCP is unavailable. Open Tukido Desktop, sign in, then retry." >&2
   exit 1
 }
 
@@ -273,7 +269,7 @@ strip_implexa_block() {
 }
 
 contains_installed_account_secret() {
-  # Match only credential-bearing forms from legacy Implexa installers. Never
+  # Match only credential-bearing forms from legacy Tukido installers. Never
   # print a matching line: it may itself contain the retired account key.
   LC_ALL=C grep -Eiq "api_key[[:space:]]*=[[:space:]]*['\"]?imp_|api_key=imp_|bearer_token[[:space:]]*=[[:space:]]*['\"]?imp_|authorization[^[:cntrl:]]*(bearer[[:space:]]+)?imp_|x-api-key[^[:cntrl:]]*imp_" "$1"
 }
@@ -282,11 +278,11 @@ prove_secret_free() {
   local candidate="$1"
   [ -e "$candidate" ] || return 0
   [ -f "$candidate" ] && [ ! -L "$candidate" ] || {
-    err "Cannot prove an Implexa-owned Codex config is secret-free; refusing to continue."
+    err "Cannot prove a Tukido-owned Codex config is secret-free; refusing to continue."
     exit 1
   }
   if contains_installed_account_secret "$candidate"; then
-    err "A legacy Implexa credential remains in Codex configuration; refusing to continue."
+    err "A legacy Tukido credential remains in Codex configuration; refusing to continue."
     exit 1
   fi
 }
@@ -294,7 +290,7 @@ prove_secret_free() {
 if [ ! -f "$CONFIG_TOML" ]; then
   # Fresh file — just write the block.
   printf '%s\n' "$MCP_BLOCK" > "$CONFIG_TOML"
-  ok "Created $CONFIG_TOML with Implexa MCP server config"
+  ok "Created $CONFIG_TOML with Tukido MCP server config"
 else
   # File exists. If a [mcp_servers.implexa] section is present (any
   # format), strip it cleanly and append a fresh canonical block. This
@@ -323,12 +319,12 @@ else
 fi
 chmod 600 "$CONFIG_TOML" 2>/dev/null || true
 
-# Scrub every older installer backup we own. Remove only the Implexa MCP block;
+# Scrub every older installer backup we own. Remove only the Tukido MCP block;
 # all unrelated Codex settings and MCP servers survive byte-for-byte through awk.
 for LEGACY_BACKUP in "$CODEX_DIR"/config.toml.implexa-backup-*; do
   [ -e "$LEGACY_BACKUP" ] || continue
   [ -f "$LEGACY_BACKUP" ] && [ ! -L "$LEGACY_BACKUP" ] || {
-    err "An Implexa-owned Codex backup is not a safe regular file; refusing to continue."
+    err "A Tukido-owned Codex backup is not a safe regular file; refusing to continue."
     exit 1
   }
   LEGACY_TMP="$(mktemp "$LEGACY_BACKUP.tmp.XXXXXX")"
@@ -338,11 +334,11 @@ for LEGACY_BACKUP in "$CODEX_DIR"/config.toml.implexa-backup-*; do
 done
 # Interrupted legacy installs can leave a secret-bearing temporary config even
 # when config.toml itself was migrated. These names are owned by this installer;
-# scrub only the Implexa block and preserve every unrelated section.
+# scrub only the Tukido block and preserve every unrelated section.
 for LEGACY_CONFIG_TMP in "$CODEX_DIR"/config.toml.tmp.*; do
   [ -e "$LEGACY_CONFIG_TMP" ] || continue
   [ -f "$LEGACY_CONFIG_TMP" ] && [ ! -L "$LEGACY_CONFIG_TMP" ] || {
-    err "An Implexa-owned Codex temporary config is not a safe regular file; refusing to continue."
+    err "A Tukido-owned Codex temporary config is not a safe regular file; refusing to continue."
     exit 1
   }
   SCRUBBED_CONFIG_TMP="$(mktemp "$LEGACY_CONFIG_TMP.scrubbed.XXXXXX")"
@@ -400,7 +396,7 @@ canonicalize_manifest_set() {
   done
 }
 
-# Old versioned caches remain after upgrades. Rewrite only Implexa-owned MCP
+# Old versioned caches remain after upgrades. Rewrite only Tukido-owned MCP
 # manifests, never another marketplace/plugin, so a stale version cannot keep
 # leaking a retired query/header credential through `codex mcp list/get`.
 canonicalize_manifest_set "$PLUGIN_CACHE_BASE"/*/.mcp.json "$PLUGIN_CACHE_BASE"/*/.mcp.json.tmp*
@@ -416,10 +412,8 @@ if path_exists_or_link "$MARKETPLACE_DIR"; then
 fi
 
 print_skill_fallback() {
-  warn "Couldn't auto-install the Implexa skill files into Codex's plugin cache."
-  echo "    The MCP tools still work — you can invoke them via natural language"
-  echo "    (\"implexa, run a skill for X\"). The \$implexa-* slash commands need"
-  echo "    the plugin install to complete."
+  warn "Couldn't auto-install the Tukido skill files into Codex's plugin cache."
+  echo "    Check Codex in Tukido Desktop under Settings → Connections → AI engines → Manage on this Mac."
   echo ""
 }
 
@@ -428,12 +422,12 @@ install_skill_files() {
 
   # 1. Clone or refresh the marketplace source.
   if [ -d "$MARKETPLACE_DIR/.git" ]; then
-    info "Updating Implexa plugin marketplace..."
+    info "Updating Tukido plugin marketplace..."
     if ! (cd "$MARKETPLACE_DIR" && git fetch --quiet origin main && git reset --hard --quiet origin/main); then
       warn "git refresh failed (keeping existing copy)"
     fi
   else
-    info "Cloning Implexa plugin marketplace..."
+    info "Cloning Tukido plugin marketplace..."
     if ! git clone --quiet --depth 1 "$PLUGIN_REPO_URL" "$MARKETPLACE_DIR"; then
       err "git clone failed (network issue?)"
       return 1
@@ -459,7 +453,7 @@ install_skill_files() {
 
   if path_exists_or_link "$cache_dir"; then
     [ -d "$cache_dir" ] && [ ! -L "$cache_dir" ] || {
-      err "The selected Implexa cache version is symlinked or unsafe"
+      err "The selected Tukido cache version is symlinked or unsafe"
       return 1
     }
   fi
@@ -488,14 +482,14 @@ install_skill_files() {
   if path_exists_or_link "$cache_dir"; then
     if ! mv "$cache_dir" "$cache_previous"; then
       rm -rf "$cache_stage"
-      err "Could not move the prior Implexa cache aside"
+      err "Could not move the prior Tukido cache aside"
       return 1
     fi
   fi
   if ! mv "$cache_stage" "$cache_dir"; then
     path_exists_or_link "$cache_previous" && mv "$cache_previous" "$cache_dir" 2>/dev/null || true
     rm -rf "$cache_stage"
-    err "Could not publish the new Implexa cache"
+    err "Could not publish the new Tukido cache"
     return 1
   fi
   # cache_previous is either the exact old directory entry we renamed or is
@@ -507,7 +501,7 @@ install_skill_files() {
   canonicalize_manifest_set "$MARKETPLACE_DIR/.mcp.json" "$MARKETPLACE_DIR"/.mcp.json.tmp*
 
   ok "Installed $plugin_version skill files at $cache_dir"
-  ok "$(ls "$cache_dir/skills" 2>/dev/null | wc -l | tr -d ' ') \$implexa-* commands available after Codex restart"
+  ok "$(ls "$cache_dir/skills" 2>/dev/null | wc -l | tr -d ' ') Tukido skill folders installed"
   return 0
 }
 
@@ -517,7 +511,7 @@ fi
 
 # Final fail-closed audit after refresh/copy. This is deliberately independent
 # of whether skill installation succeeded: setup must never print success while
-# an Implexa-owned config, checkout or cache manifest is unsafe or secret-bearing.
+# a Tukido-owned config, checkout or cache manifest is unsafe or secret-bearing.
 preflight_owned_paths
 for FINAL_MCP in "$MARKETPLACE_DIR"/.mcp.json "$MARKETPLACE_DIR"/.mcp.json.tmp* \
   "$PLUGIN_CACHE_BASE"/*/.mcp.json "$PLUGIN_CACHE_BASE"/*/.mcp.json.tmp*; do
@@ -578,27 +572,22 @@ register_plugin_in_config() {
   return 0
 }
 
-register_plugin_in_config || warn "couldn't register plugin in config.toml — \$implexa-* commands won't surface until you add the blocks manually"
+register_plugin_in_config || warn "Could not register the Tukido plugin. Check Codex under Manage on this Mac in Tukido Desktop."
 
 # ─── 7. Done ─────────────────────────────────────────────────────────────
 echo ""
 echo "${C_BOLD}${C_GREEN}setup complete.${C_RESET}"
 echo ""
-echo "${C_BOLD}verify it works:${C_RESET}"
-echo "  1. open Implexa Desktop and sign in"
-echo "  2. keep Implexa open; fully quit Codex (close all sessions + the desktop app)"
-echo "  3. relaunch Codex"
-echo "  4. type: ${C_BOLD}\$implexa-help${C_RESET}"
-echo "  5. you should see: 7 commands + your credit balance"
+echo "Open Tukido Desktop and sign in. Keep it open while you use Codex."
+echo "After your current work finishes, start a new Codex session."
+echo "Ask Codex to find an expert agent for a report, deck, animation or video."
 echo ""
-echo "${C_BOLD}what's installed:${C_RESET}"
-echo "  - MCP transport: revocable local Implexa Desktop broker"
-echo "  - Your account key stays in Implexa Desktop and is never installed into Codex"
-echo "  - 7 visible commands: suggest, run, record, my-skills, schedule, share-this, help"
-echo "    (plus run-scheduled internally for the scheduler callback)"
-echo "  - everything else (fork, morning brief, skill-roi, clawhub publish) is one natural-language ask away"
-echo "  - Config: $CONFIG_TOML"
-echo "  - Plugin cache: $PLUGIN_CACHE_BASE"
+echo "To manage Expert recommendations, open Settings → Connections → AI engines"
+echo "in Tukido Desktop and choose Manage on this Mac. The Codex reminder is optional."
 echo ""
-echo "full docs at https://implexa.ai"
+echo "Your account key stays in Tukido Desktop."
+echo "Codex config: $CONFIG_TOML"
+echo "Plugin cache: $PLUGIN_CACHE_BASE"
+echo ""
+echo "Help at https://implexa.ai"
 echo ""
