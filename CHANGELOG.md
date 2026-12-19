@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.29.7
+
+- Make PDF, chart and presentation requests easier to recognize alongside video briefs. Both use the same expert lookup.
+
 ## 0.29.6
 
 - Check production options before planning videos, animations, decks and reports. Show the exact menu bar reference when Desktop supplies one. Keep the original review link on older versions.
