@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.29.10
+
+- On supported Macs, ask Tukido to check up to five MP4, MOV or CSV files when looking for an expert. Review the measurements and choose **Share once** before continuing in chat. Ordinary searches require no file access.
+
 ## 0.29.9
 
 - Recognize a request for a finished MP4 with a title overlay even when the user wants only options first. Keep tutorials and private work out of discovery.
