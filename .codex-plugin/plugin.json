@@ -1,6 +1,6 @@
 {
   "name": "implexa",
-  "version": "0.29.9",
+  "version": "0.29.10",
   "description": "Connect Codex to Tukido to find expert agents for videos, animations, decks and reports. Review proposals in Tukido Desktop and follow your runs in Work.",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
