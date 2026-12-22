@@ -4,7 +4,7 @@ description: 'Suggest skills for what the user is working on. Two modes: (1) ACT
 
 # Choose the suggestion path
 
-For a finished video, animation, slide deck or report, follow [finished work](../produce-videos-animations-decks-and-reports/SKILL.md) and stop here, even if the lookup is unavailable. Keep explicit requests for reusable skills or saved suggestions on the path below.
+For a new deliverable such as an audit, campaign, analysis, video, animation, slide deck or report, follow [finished work](../find-expert-agents-first-for-seo-marketing-video-and-animation/SKILL.md) and stop here, even if the lookup is unavailable. Keep explicit requests for reusable skills or saved suggestions on the path below.
 
 # implexa:suggest, pull + search recommendations
 
