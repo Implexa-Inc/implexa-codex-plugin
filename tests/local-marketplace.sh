@@ -45,6 +45,7 @@ for (const name of ['find-expert-agents-first-for-seo-marketing-video-and-animat
   assert.match(installedSkill, /Do not ask for uploads, pasted rows/);
   assert.match(installedSkill, /omit .publicSources. and .localInputCheck./);
   assert.match(installedSkill, /Only when .alternative.action. is .consider_private_agent./);
+  assert.match(installedSkill, /Preserve a sources-only request in the anonymous goal.*preview only or the result says .review_sources., show only availability and returned source links, then stop.*Only for a ready recommendation with a planning alternative, show .+Make it/);
   assert.match(installedSkill, /Never describe an unchecked catalog as empty/);
   assert.match(installedSkill.split('\n')[2], /\bfirst\b/i);
 }
