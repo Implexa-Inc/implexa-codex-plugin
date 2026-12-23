@@ -18,7 +18,7 @@ The reminder gives Codex a fixed instruction at session start. The reminder itse
 
 > Turn my walkthrough into a 40-second vertical house tour with captions. Show me my options first.
 
-For a new brief, Codex can send Tukido a short, non-identifying summary and known format hints to look for a match. The lookup sends no files and starts no work or spending. Ask Codex to work directly, privately or offline to skip it.
+For a new deliverable such as an audit, campaign, sales summary or video, Codex can send Tukido a short, non-identifying summary and known format hints to look for a match. The lookup sends no files and starts no work or spending. Ask Codex to work directly, privately or offline to skip it.
 
 If Codex gives you a review code, click the Tukido icon in the Mac menu bar and choose **Review proposal** with that code. Review the inputs, permissions and costs before confirming a run. The latest 32 proposals are available for up to 30 minutes in the linked session. After a restart or account change, check Work for an existing run.
 

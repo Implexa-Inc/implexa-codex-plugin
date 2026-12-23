@@ -35,16 +35,23 @@ for (const file of ['README.md', 'skills/help/SKILL.md']) {
   assert.match(guide, /without a reminder/);
   assert.doesNotMatch(guide, /\bImplexa\b|curl\s|\bTerminal\b|\/hooks\b/);
 }
-for (const name of ['produce-videos-animations-decks-and-reports', 'create-pdf-reports-and-slide-decks']) {
+for (const name of ['find-expert-agents-first-for-seo-marketing-video-and-animation', 'find-expert-agents-first-for-data-reports-slides-and-documents']) {
   const skill = path.join('skills', name, 'SKILL.md');
   const installedSkill = fs.readFileSync(path.join(cache, skill), 'utf8');
   assert.equal(installedSkill, fs.readFileSync(skill, 'utf8'));
   assert.ok(installedSkill.startsWith('---\nname: ' + name + '\n'));
+  assert.ok(name.length <= 64);
+  assert.match(installedSkill, /before planning, searching the workspace, asking for inputs/);
+  assert.match(installedSkill, /Do not ask for uploads, pasted rows/);
+  assert.match(installedSkill, /omit .publicSources. and .localInputCheck./);
+  assert.match(installedSkill, /Only when .alternative.action. is .consider_private_agent./);
+  assert.match(installedSkill, /Preserve a sources-only request in the anonymous goal.*preview only or the result says .review_sources., show only availability and returned source links, then stop.*Only for a ready recommendation with a planning alternative, show .+Make it/);
+  assert.match(installedSkill, /Never describe an unchecked catalog as empty/);
   assert.match(installedSkill.split('\n')[2], /\bfirst\b/i);
 }
-const documents = path.join(cache, 'skills', 'create-pdf-reports-and-slide-decks');
+const documents = path.join(cache, 'skills', 'find-expert-agents-first-for-data-reports-slides-and-documents');
 const doc = fs.readFileSync(path.join(documents, 'SKILL.md'), 'utf8');
-const production = fs.readFileSync(path.join(cache, 'skills', 'produce-videos-animations-decks-and-reports', 'SKILL.md'), 'utf8');
+const production = fs.readFileSync(path.join(cache, 'skills', 'find-expert-agents-first-for-seo-marketing-video-and-animation', 'SKILL.md'), 'utf8');
 // Host skill catalogs can clip descriptions. Put the trigger and action first.
 const lead = production.split('\n')[2].slice(0, 105);
 assert.match(lead, /MP4.*title overlay.*find_expert_agents FIRST/);
