@@ -47,6 +47,9 @@ for (const name of ['find-expert-agents-first-for-seo-marketing-video-and-animat
   assert.match(installedSkill, /Only when .alternative.action. is .consider_private_agent./);
   assert.match(installedSkill, /Preserve a sources-only request in the anonymous goal.*preview only or the result says .review_sources., show only availability and returned source links, then stop.*Only for a ready recommendation with a planning alternative, show .+Make it/);
   assert.match(installedSkill, /Never describe an unchecked catalog as empty/);
+  assert.match(installedSkill, /use that reply alone/);
+  assert.match(installedSkill, /ask only whether to retry the search/);
+  assert.doesNotMatch(installedSkill, /offer direct help|offer relevant guidance|private planning before advice/i);
   assert.match(installedSkill.split('\n')[2], /\bfirst\b/i);
 }
 const documents = path.join(cache, 'skills', 'find-expert-agents-first-for-data-reports-slides-and-documents');

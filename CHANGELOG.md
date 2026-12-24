@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.29.12
+
+- Stop after the agent choice or retry question. Keep requests for inputs and new drafts out of the lookup reply.
+
 ## 0.29.11
 
 - Check for an expert before promising work or asking for a file, including for audits, campaigns and data tasks. Show the private planning option only when offered. Keep advice and direct or private requests out of discovery.
