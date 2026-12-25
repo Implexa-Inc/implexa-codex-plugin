@@ -40,7 +40,7 @@ printf '%s' "$SOCKET" | /usr/bin/grep -Eq "^/private/tmp/implexa-codex-mcp-[A-Za
 # A headless Desktop-launched Codex child may carry a non-secret, per-run
 # request/attempt/fence identity. Validate the complete shape before it reaches
 # the private broker. An ordinary attended Codex session has none of these
-# variables and stays byte-for-byte JSON-RPC over stdio.
+# variables and uses the attended transport.
 BIND_REQUEST="${IMPLEXA_MCP_REQUEST_ID:-}"
 BIND_ATTEMPT="${IMPLEXA_MCP_ATTEMPT_ID:-}"
 BIND_EPOCH="${IMPLEXA_MCP_FENCING_EPOCH:-}"
@@ -58,4 +58,16 @@ if [ -n "$BIND_REQUEST$BIND_ATTEMPT$BIND_EPOCH" ]; then
   exit $?
 fi
 
+# Desktop publishes this pointer beside its socket only when the signed chat
+# transport is available. Never execute a path just because the locator named it.
+if [ -e "$SOCKET.chat" ]; then
+  [ -f "$SOCKET.chat" ] && [ ! -L "$SOCKET.chat" ] || refuse
+  APP="$(/bin/cat "$SOCKET.chat")" || refuse
+  case "$APP" in /*.app) ;; *) refuse ;; esac
+  /usr/bin/codesign --verify --strict -R='anchor apple generic and identifier "ai.implexa.desktop" and certificate leaf[subject.OU] = "V69N777JJW"' "$APP" 2>/dev/null || refuse
+  exec /usr/bin/env -i HOME="$HOME" PATH=/usr/bin:/bin ELECTRON_RUN_AS_NODE=1 \
+    "$APP/Contents/Frameworks/Implexa Helper.app/Contents/MacOS/Implexa Helper" \
+    "$APP/Contents/Resources/app.asar/src/execution/desktop-mcp-shim.js" --attended
+fi
+# Compatibility with older Desktop releases.
 exec /usr/bin/nc -U "$SOCKET"
