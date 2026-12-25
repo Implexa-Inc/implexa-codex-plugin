@@ -390,3 +390,9 @@ Treat the legacy name `implexa` in a request as the same product. Use Tukido in 
 | `skill not found in the cross-vendor index` from apply_recommended_skill | source row was removed | "that skill was removed from {source}. try a different recommendation, or browse the source directly." |
 | `skill was indexed without content` from apply_recommended_skill | source row has empty content | "no content available for that one. here's the source URL if you want to install manually: {source_url}." |
 | Both backends 0 matches | the query has nothing | "no matches in your library or the open ecosystem. try /implexa:record to capture a new workflow, or rephrase the query." |
+
+## Verify the active chat and the result
+
+For a reusable correction to completed work, offer to remember it privately once. If requested, use get_job_status with followUp coach on the exact Work link. Compare the requested action and fields with review_agent_lesson in this session. If missing, keep the task pending, suggest reconnecting Tukido MCP or opening a new chat with that link, and stop. Never silently drop the deliveryCheck. Ask before re-encoding or spending when required. A stored plan, detected signal or file change alone cannot prove a perceived effect. Flag the weakest example for listening or review.
+
+Only mark a private save complete after ok=true, state=saved_privately and a receipt for this decision. A form, task list, local memory or proposed method is insufficient. Report an unconfirmed response as unconfirmed without resubmitting. An edit_queued receipt means the method is still pending.
