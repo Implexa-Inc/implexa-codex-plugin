@@ -1,6 +1,6 @@
 {
   "name": "implexa",
-  "version": "0.29.12",
+  "version": "0.29.13",
   "description": "Check for expert agents before starting a new job, including audits, campaigns, data analysis, reports and media. Review options in Tukido Desktop.",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
