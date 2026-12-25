@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.29.13
+
+- During an attended conversation, distinguish new jobs, repeated processes, missing capabilities and reusable feedback after edits. Suggestions require review.
+
 ## 0.29.12
 
 - Stop after the agent choice or retry question. Keep requests for inputs and new drafts out of the lookup reply.

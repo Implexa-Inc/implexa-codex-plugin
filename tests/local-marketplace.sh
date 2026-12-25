@@ -52,6 +52,10 @@ for (const name of ['find-expert-agents-first-for-seo-marketing-video-and-animat
   assert.doesNotMatch(installedSkill, /offer direct help|offer relevant guidance|private planning before advice/i);
   assert.match(installedSkill.split('\n')[2], /\bfirst\b/i);
 }
+const followUp = fs.readFileSync(path.join(cache,'skills','edit-workflow','SKILL.md'),'utf8');
+assert.match(followUp,/local copy[\s\S]+Only this result[\s\S]+Review for next time/);
+assert.match(followUp,/get_job_status[\s\S]+followUp[\s\S]+improve[\s\S]+coach/);
+assert.doesNotMatch(followUp,/call .?revise_workflow/i);
 const documents = path.join(cache, 'skills', 'find-expert-agents-first-for-data-reports-slides-and-documents');
 const doc = fs.readFileSync(path.join(documents, 'SKILL.md'), 'utf8');
 const production = fs.readFileSync(path.join(cache, 'skills', 'find-expert-agents-first-for-seo-marketing-video-and-animation', 'SKILL.md'), 'utf8');
