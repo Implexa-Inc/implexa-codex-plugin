@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.29.18
+
+- Notice reusable corrections inside follow-up edits. The turn reminder prints fixed guidance without reading the prompt. Saving remains a separate private decision.
+
 ## 0.29.17
 
 - Keep chats connected across compatible Tukido Desktop updates. Interrupted actions are never resent.
