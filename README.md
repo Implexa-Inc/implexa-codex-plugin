@@ -41,3 +41,7 @@ The plugin retains its original ID `implexa@implexa`. The [bundled commands](./s
 Sign out of Tukido Desktop to revoke the local connection. To remove the connection from Codex, remove the `[mcp_servers.implexa]` block from `~/.codex/config.toml`. Remove `~/.implexa/bin/implexa-codex-mcp` if no other local installation uses it.
 
 [Download Tukido](https://implexa.ai/install) · [Support](mailto:hello@implexa.ai) · [MIT license](./LICENSE)
+
+### Feedback on a completed result
+
+Where enabled, the prompt-submit reminder prints the same short instruction each turn. It does not read or store your message. Your chat model can offer to remember an individual correction privately. A one-time edit changes no defaults. Look for a confirmed save before relying on the rule in a future run. Hook trust stays under your control.
